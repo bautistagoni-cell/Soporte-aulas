@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico - {{ colegio_nombre }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --success-color: #16a34a;
+            --warning-color: #f59e0b;
+            --danger-color: #dc2626;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        .main-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header-card h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header-card p {
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn-soporte {
+            background: linear-gradient(135deg, var(--success-color) 0%, #15803d 100%);
+            border: none;
+            border-radius: 16px;
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-soporte:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.4);
+            color: white;
+        }
+        
+        .btn-soporte:active {
+            transform: translateY(0);
+        }
+        
+        .btn-soporte i {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        .problem-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .tipo-problema-option {
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tipo-problema-option:hover {
+            border-color: var(--primary-color);
+            background: #f8fafc;
+        }
+        
+        .tipo-problema-option.selected {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+        
+        .success-modal .modal-content {
+            border-radius: 20px;
+            border: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+        
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .loading-overlay.active {
+            display: flex;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #e5e7eb;
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .footer-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+        }
+        
+        .quick-fill {
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            color: #6b7280;
+            cursor: pointer;
+            display: inline-block;
+            margin: 2px;
+            transition: all 0.2s;
+        }
+        
+        .quick-fill:hover {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        @media (max-width: 576px) {
+            .main-container {
+                padding: 10px;
+            }
+            
+            .header-card, .form-card {
+                padding: 20px;
+            }
+            
+            .header-card h1 {
+                font-size: 1.4rem;
+            }
+            
+            .btn-soporte {
+                font-size: 1.1rem;
+                padding: 16px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p class="mt-3 text-muted">Enviando pedido...</p>
+    </div>
+
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header-card">
+            <i class="bi bi-headset problem-icon text-primary"></i>
+            <h1>Soporte Técnico</h1>
+            <p>{{ colegio_nombre }}</p>
+        </div>
+        
+        <!-- Formulario -->
+        <div class="form-card">
+            <form id="soporteForm">
+                <!-- Docente -->
+                <div class="mb-3">
+                    <label for="docente" class="form-label">
+                        <i class="bi bi-person-fill me-1"></i>Nombre del Docente
+                    </label>
+                    <input type="text" class="form-control" id="docente" name="docente" 
+                           placeholder="Ej: María Pérez" required minlength="2" maxlength="100">
+                </div>
+                
+                <!-- Curso -->
+                <div class="mb-3">
+                    <label for="curso" class="form-label">
+                        <i class="bi bi-book-fill me-1"></i>Curso
+                    </label>
+                    <input type="text" class="form-control" id="curso" name="curso" 
+                           placeholder="Ej: 2° A, 4° año, etc." required list="cursosList">
+                    <datalist id="cursosList"></datalist>
+                    <div class="mt-2">
+                        <span class="quick-fill" onclick="fillCurso('1° A')">1° A</span>
+                        <span class="quick-fill" onclick="fillCurso('1° B')">1° B</span>
+                        <span class="quick-fill" onclick="fillCurso('2° A')">2° A</span>
+                        <span class="quick-fill" onclick="fillCurso('2° B')">2° B</span>
+                        <span class="quick-fill" onclick="fillCurso('3° A')">3° A</span>
+                        <span class="quick-fill" onclick="fillCurso('3° B')">3° B</span>
+                        <span class="quick-fill" onclick="fillCurso('4° A')">4° A</span>
+                        <span class="quick-fill" onclick="fillCurso('4° B')">4° B</span>
+                        <span class="quick-fill" onclick="fillCurso('5° A')">5° A</span>
+                        <span class="quick-fill" onclick="fillCurso('5° B')">5° B</span>
+                    </div>
+                </div>
+                
+                <!-- Aula -->
+                <div class="mb-3">
+                    <label for="aula" class="form-label">
+                        <i class="bi bi-geo-alt-fill me-1"></i>Aula
+                    </label>
+                    <input type="text" class="form-control" id="aula" name="aula" 
+                           placeholder="Ej: Aula 12, Laboratorio, etc." required list="aulasList">
+                    <datalist id="aulasList"></datalist>
+                    <div class="mt-2">
+                        <span class="quick-fill" onclick="fillAula('Aula 1')">Aula 1</span>
+                        <span class="quick-fill" onclick="fillAula('Aula 2')">Aula 2</span>
+                        <span class="quick-fill" onclick="fillAula('Aula 3')">Aula 3</span>
+                        <span class="quick-fill" onclick="fillAula('Aula 4')">Aula 4</span>
+                        <span class="quick-fill" onclick="fillAula('Aula 5')">Aula 5</span>
+                        <span class="quick-fill" onclick="fillAula('Laboratorio')">Laboratorio</span>
+                        <span class="quick-fill" onclick="fillAula('Biblioteca')">Biblioteca</span>
+                        <span class="quick-fill" onclick="fillAula('SUM')">SUM</span>
+                    </div>
+                </div>
+                
+                <!-- Tipo de Problema -->
+                <div class="mb-3">
+                    <label for="tipo_problema" class="form-label">
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i>Tipo de Problema
+                    </label>
+                    <select class="form-select" id="tipo_problema" name="tipo_problema" required>
+                        <option value="" disabled selected>Seleccionar problema...</option>
+                        {% for tipo in tipos_problema %}
+                        <option value="{{ tipo }}">{{ tipo }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Descripción -->
+                <div class="mb-3">
+                    <label for="descripcion" class="form-label">
+                        <i class="bi bi-chat-text-fill me-1"></i>Descripción del Problema
+                    </label>
+                    <textarea class="form-control" id="descripcion" name="descripcion" 
+                              rows="3" placeholder="Describe el problema brevemente..." 
+                              required minlength="5" maxlength="500"></textarea>
+                    <div class="form-text text-end">
+                        <span id="charCount">0</span>/500 caracteres
+                    </div>
+                </div>
+                
+                <!-- Botón Enviar -->
+                <button type="submit" class="btn btn-soporte">
+                    <i class="bi bi-send-fill"></i>Enviar Soporte
+                </button>
+            </form>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer-links">
+            <a href="/admin">
+                <i class="bi bi-shield-lock"></i> Acceso Administración
+            </a>
+        </div>
+    </div>
+    
+    <!-- Modal de Éxito -->
+    <div class="modal fade success-modal" id="successModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <i class="bi bi-check-circle-fill success-icon"></i>
+                    <h3 class="mb-3">¡Pedido Enviado!</h3>
+                    <p class="text-muted mb-4">
+                        El equipo de soporte técnico ha sido notificado.<br>
+                        <strong id="ticketNumber"></strong>
+                    </p>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="nuevoPedido()">
+                        <i class="bi bi-plus-circle me-2"></i>Nuevo Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Error -->
+    <div class="modal fade" id="errorModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-x-circle-fill text-danger" style="font-size: 4rem;"></i>
+                    <h4 class="mt-3 text-danger">Error al Enviar</h4>
+                    <p class="text-muted" id="errorMessage">Ocurrió un error. Intente nuevamente.</p>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Contador de caracteres
+        const descripcion = document.getElementById('descripcion');
+        const charCount = document.getElementById('charCount');
+        
+        descripcion.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+        
+        // Funciones de autocompletado rápido
+        function fillCurso(valor) {
+            document.getElementById('curso').value = valor;
+        }
+        
+        function fillAula(valor) {
+            document.getElementById('aula').value = valor;
+        }
+        
+        // Cargar cursos y aulas existentes
+        async function cargarDatosExistentes() {
+            try {
+                const response = await fetch('/api/cursos-aulas');
+                const data = await response.json();
+                
+                const cursosList = document.getElementById('cursosList');
+                const aulasList = document.getElementById('aulasList');
+                
+                data.cursos.forEach(curso => {
+                    const option = document.createElement('option');
+                    option.value = curso;
+                    cursosList.appendChild(option);
+                });
+                
+                data.aulas.forEach(aula => {
+                    const option = document.createElement('option');
+                    option.value = aula;
+                    aulasList.appendChild(option);
+                });
+            } catch (e) {
+                console.log('No se pudieron cargar datos existentes');
+            }
+        }
+        
+        cargarDatosExistentes();
+        
+        // Manejar envío del formulario
+        document.getElementById('soporteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            loadingOverlay.classList.add('active');
+            
+            try {
+                const response = await fetch('/api/tickets', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                loadingOverlay.classList.remove('active');
+                
+                if (result.success) {
+                    document.getElementById('ticketNumber').textContent = 'Ticket #' + result.ticket_id;
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModal.show();
+                } else {
+                    throw new Error(result.error || 'Error desconocido');
+                }
+            } catch (error) {
+                loadingOverlay.classList.remove('active');
+                document.getElementById('errorMessage').textContent = error.message;
+                const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+                errorModal.show();
+            }
+        });
+        
+        // Nuevo pedido - limpiar formulario
+        function nuevoPedido() {
+            document.getElementById('soporteForm').reset();
+            document.getElementById('charCount').textContent = '0';
+            bootstrap.Modal.getInstance(document.getElementById('successModal')).hide();
+            document.getElementById('docente').focus();
+        }
+        
+        // Guardar nombre del docente en localStorage
+        const docenteInput = document.getElementById('docente');
+        docenteInput.addEventListener('change', function() {
+            localStorage.setItem('ultimoDocente', this.value);
+        });
+        
+        // Cargar último docente
+        const ultimoDocente = localStorage.getItem('ultimoDocente');
+        if (ultimoDocente) {
+            docenteInput.value = ultimoDocente;
+        }
+        
+        // Focus inicial
+        if (!ultimoDocente) {
+            docenteInput.focus();
+        } else {
+            document.getElementById('curso').focus();
+        }
+    </script>
+</body>
+</html>
